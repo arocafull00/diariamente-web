@@ -20,7 +20,10 @@ export async function deleteProfileAndIdentity(
 ) {
   const client = await clerkClient();
   await cancelSubscriptionNow(userId);
-  if (revokeSessions) await ignoreMissingIdentity(client.users.banUser(userId));
+  if (revokeSessions) {
+    const { data: sessions } = await client.sessions.getSessionList({ userId, status: "active" });
+    await Promise.all(sessions.map((session) => client.sessions.revokeSession(session.id)));
+  }
 
   await db.batch([
     db.select({ id: profiles.id })
