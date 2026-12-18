@@ -30,11 +30,7 @@ export function ClinicJoinCard({ clinicName }: ClinicJoinCardProps) {
         return;
       }
 
-      toast.success(`¡Ya formas parte de ${clinicName}!`, {
-        description: result.subscriptionCanceled
-          ? "Tu suscripción individual se cancelará al final del periodo actual"
-          : undefined,
-      });
+      toast.success(`¡Ya formas parte de ${clinicName}!`);
       router.replace("/perfil");
       router.refresh();
     });

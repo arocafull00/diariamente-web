@@ -29,11 +29,11 @@ export function ClinicStatCard({
       <MoodBubble
         quadrant={quadrant}
         tone={1}
-        className="absolute -top-6 -right-6 size-16 opacity-70 transition-[scale] duration-500 ease-out-quart group-hover:scale-125"
+        className="absolute -top-6 -right-6 size-16 opacity-70 transition-[scale] duration-300 ease-out-quart group-hover:scale-125"
       />
       <p
         className={cn(
-          "relative font-display text-4xl leading-none font-medium tracking-tight motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:fill-mode-both motion-safe:duration-500 motion-safe:ease-out-quart",
+          "relative font-display text-4xl leading-none font-medium tracking-tight motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:fill-mode-both motion-safe:duration-300 motion-safe:ease-out-quart",
           styles.strong,
         )}
       >

@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, type Variants } from "motion/react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { NewRecordBodyStep } from "@/components/records/new-record-body-step";
 import { NewRecordContextStep } from "@/components/records/new-record-context-step";
 import { NewRecordEmotionStep } from "@/components/records/new-record-emotion-step";
@@ -52,7 +53,7 @@ const stepVariants = {
   center: {
     opacity: 1,
     x: 0,
-    transition: { type: "spring", visualDuration: 0.25, bounce: 0.15 },
+    transition: SPRING_UI,
   },
   exit: (direction: number) => ({
     opacity: 0,

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { useWelcomeWizard } from "@/components/onboarding/use-welcome-wizard";
 import { WelcomeFaceBunch } from "@/components/onboarding/welcome-face-bunch";
 import { WelcomeFooter } from "@/components/onboarding/welcome-footer";
@@ -66,7 +67,7 @@ export function WelcomeWizard({
           initial={{ opacity: 0, x: 32 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -32 }}
-          transition={{ type: "spring", stiffness: 320, damping: 30 }}
+          transition={SPRING_UI}
           className={
             hero
               ? "flex flex-1 flex-col justify-center gap-8 pt-8"

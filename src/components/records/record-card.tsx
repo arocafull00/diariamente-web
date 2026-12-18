@@ -50,8 +50,8 @@ export function RecordCard({
         className="flex h-full items-center gap-4 rounded-3xl bg-card p-4 shadow-sm ring-1 ring-border/60 transition-shadow duration-200 ease-out group-hover:shadow-md sm:p-5"
       >
         <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex items-center gap-1.5">
-            <p className={cn("truncate text-sm font-semibold", styles.strong)}>
+          <div className="flex min-w-0 items-baseline gap-2">
+            <p className={cn("truncate text-base font-bold", styles.strong)}>
               {dominant ? getEmotionLabel(dominant.emotion, gender) : "Registro"}
               {extraEmotions > 0 ? (
                 <span className="font-medium text-muted-foreground">
@@ -59,32 +59,31 @@ export function RecordCard({
                 </span>
               ) : null}
             </p>
-            {hasNote ? (
-              <StickyNote
-                className="size-3.5 shrink-0 text-primary"
-                aria-label="Registro con nota"
-              />
-            ) : null}
-            {showUnseen && !record.seenAt ? <Badge>Nuevo</Badge> : null}
-          </div>
-          {preview ? (
-            <p className="line-clamp-2 font-display text-base leading-snug font-medium text-pretty text-foreground">
-              {preview}
-            </p>
-          ) : (
-            <p className="text-sm text-muted-foreground italic">
-              Sin profundizar todavía
-            </p>
-          )}
-          <p className="text-xs text-muted-foreground">
-            <time dateTime={occurredAt.toISOString()}>
+            <time
+              dateTime={occurredAt.toISOString()}
+              className="shrink-0 text-xs text-muted-foreground tabular-nums"
+            >
               {compactDate
                 ? formatOccurrenceTime(occurredAt)
                 : formatRecordDate(occurredAt)}
             </time>
-          </p>
+            {hasNote ? (
+              <StickyNote
+                className="size-3.5 shrink-0 self-center text-primary"
+                aria-label="Registro con nota"
+              />
+            ) : null}
+            {showUnseen && !record.seenAt ? (
+              <Badge className="self-center">Nuevo</Badge>
+            ) : null}
+          </div>
+          {preview ? (
+            <p className="line-clamp-2 text-sm leading-snug text-pretty text-muted-foreground">
+              {preview}
+            </p>
+          ) : null}
           {tags.length > 0 ? (
-            <p className="flex flex-wrap gap-1.5 pt-1">
+            <p className="flex flex-wrap gap-1.5 pt-1.5">
               {tags.slice(0, MAX_TAGS).map((tag) => (
                 <span
                   key={tag}
@@ -109,7 +108,7 @@ export function RecordCard({
           />
           {dominant ? (
             <span
-              className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-card font-display text-sm font-semibold shadow-sm ring-1 ring-border/60"
+              className="absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full bg-card text-sm font-semibold tabular-nums shadow-sm ring-1 ring-border/60"
               aria-label={`Intensidad: ${dominant.intensity} de 10`}
             >
               {dominant.intensity}

@@ -30,7 +30,7 @@ export function ProfileStatCard({
       >
         <Illustration
           name={illustration}
-          className="transition-[rotate,scale] duration-300 ease-spring group-hover:scale-110 group-hover:-rotate-6 group-active:scale-95"
+          className="transition-[rotate,scale] duration-300 ease-spring group-hover:scale-110 group-hover:-rotate-6 group-active:scale-97"
         />
         <span className="min-w-0 flex-1">
           <span className="block text-3xl leading-none font-bold tracking-tight">
@@ -41,7 +41,7 @@ export function ProfileStatCard({
           </span>
         </span>
         <ChevronRight
-          className="size-5 shrink-0 text-muted-foreground/60 transition-[translate] duration-200 ease-spring group-hover:translate-x-0.5 group-active:translate-x-1"
+          className="size-5 shrink-0 text-muted-foreground/60 transition-[translate] duration-200 ease-out-quart group-hover:translate-x-0.5 group-active:translate-x-1"
           aria-hidden="true"
         />
       </Link>

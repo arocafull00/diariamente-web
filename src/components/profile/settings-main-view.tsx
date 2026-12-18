@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, CreditCard, ShieldCheck } from "lucide-react";
+import { Bell, ShieldCheck } from "lucide-react";
 
 import { PwaInstallButton } from "@/components/pwa/pwa-install-button";
 import { PushSubscribeButton } from "@/components/pwa/push-subscribe-button";
@@ -21,7 +21,6 @@ type SettingsMainViewProps = {
   enabled: boolean;
   onEnabledChange: (checked: boolean) => void;
   onPrivacy: () => void;
-  onSubscription?: () => void;
 };
 
 export function SettingsMainView({
@@ -30,7 +29,6 @@ export function SettingsMainView({
   enabled,
   onEnabledChange,
   onPrivacy,
-  onSubscription,
 }: SettingsMainViewProps) {
   return (
     <>
@@ -79,24 +77,6 @@ export function SettingsMainView({
           />
         </button>
       </SettingsGroup>
-
-      {onSubscription ? (
-        <SettingsGroup title="Suscripción">
-          <button
-            type="button"
-            onClick={onSubscription}
-            data-cuelume-tap="type"
-            data-slot="settings-row"
-            className={settingsRowClassName}
-          >
-            <SettingsRowContent
-              icon={CreditCard}
-              tone="green"
-              title="Suscripción"
-            />
-          </button>
-        </SettingsGroup>
-      ) : null}
 
       <PwaInstallButton />
 

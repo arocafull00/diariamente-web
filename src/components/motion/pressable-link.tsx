@@ -3,6 +3,8 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 
+import { PRESS_SCALE, SPRING_PRESS } from "@/lib/motion";
+
 const MotionLink = motion.create(Link);
 
 type PressableLinkProps = {
@@ -23,9 +25,9 @@ export function PressableLink({
       className={className}
       data-cuelume-tap="type"
       {...dataAttributes}
-      whileHover={{ y: -3 }}
-      whileTap={{ scale: 0.97, y: 0 }}
-      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: PRESS_SCALE, y: 0 }}
+      transition={SPRING_PRESS}
     >
       {children}
     </MotionLink>

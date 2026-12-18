@@ -297,24 +297,10 @@ export const feedbackEaseSchema = z.object({
   clientContext: feedbackClientContextSchema,
 });
 
-export const adminBillingIdsSchema = z
+export const adminProfileIdsSchema = z
   .array(z.string().trim().min(1).max(64))
   .min(1)
   .max(50);
-
-export const adminBillingUpdateSchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("lifetime"), enabled: z.boolean() }),
-  z.object({
-    action: z.literal("clinic-price"),
-    monthlyPriceCents: z.number().int().min(100).max(10_000_000),
-  }),
-]);
-
-export const referralCodeSchema = z
-  .string()
-  .trim()
-  .toUpperCase()
-  .regex(/^[A-Z0-9]{8}$/, "El código tiene 8 letras y números");
 
 export const recordFiltersSchema = z.object({
   emocion: z

@@ -23,7 +23,7 @@ export function InstallGuideToolbarItem({
   return (
     <span className="relative flex size-8 shrink-0 items-center justify-center">
       {target && (
-        <span className="absolute inset-0 animate-ping rounded-full bg-mood-lp-3/40" />
+        <span className="absolute inset-0 motion-safe:animate-ping rounded-full bg-mood-lp-3/40" />
       )}
       <span
         className={cn(

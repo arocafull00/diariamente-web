@@ -5,14 +5,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { BillingReturnFeedback } from "@/components/billing/billing-return-feedback";
-import type { BillingSummary } from "@/components/billing/billing-status-copy";
-import { ProfileSubscriptionCard } from "@/components/billing/profile-subscription-card";
 import { SettingsDeleteAccountDialog } from "@/components/profile/settings-delete-account-dialog";
 import { SettingsGroup } from "@/components/profile/settings-group";
 import { SettingsMainView } from "@/components/profile/settings-main-view";
 import { SettingsPrivacyGroup } from "@/components/profile/settings-privacy-group";
-import { ProfileReferralCard } from "@/components/referrals/profile-referral-card";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -30,10 +26,6 @@ type SettingsSheetProps = {
   role: UserRole;
   remindersEnabled: boolean;
   grammaticalGender: GrammaticalGender;
-  subscription?: {
-    billing: BillingSummary;
-    referral?: { code: string; joined: number; rewarded: number };
-  };
 };
 
 const SETTINGS_SUBVIEWS = {
@@ -41,7 +33,6 @@ const SETTINGS_SUBVIEWS = {
     title: "Privacidad y cuenta",
     description: "Consulta las políticas, descarga tus datos o elimina tu cuenta.",
   },
-  subscription: { title: "Suscripción", description: "Consulta y gestiona tu plan." },
 };
 
 type SettingsView = "main" | keyof typeof SETTINGS_SUBVIEWS;
@@ -53,20 +44,12 @@ export function SettingsSheet({
   role,
   remindersEnabled,
   grammaticalGender,
-  subscription,
 }: SettingsSheetProps) {
   const router = useRouter();
-  const [{ open, view }, setSheet] = useState<{ open: boolean; view: SettingsView }>(
-    () => {
-      const billingReturn =
-        subscription && typeof window !== "undefined"
-          ? new URLSearchParams(window.location.search).get("suscripcion")
-          : null;
-      const open = billingReturn === "ok" || billingReturn === "gestionar";
-
-      return { open, view: open ? "subscription" : "main" };
-    },
-  );
+  const [{ open, view }, setSheet] = useState<{ open: boolean; view: SettingsView }>({
+    open: false,
+    view: "main",
+  });
   const [, startSaveTransition] = useTransition();
   const [enabled, setEnabled] = useState(remindersEnabled);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -109,7 +92,7 @@ export function SettingsSheet({
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger
-        className="inline-flex size-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent active:scale-95"
+        className="inline-flex size-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent active:scale-97"
         aria-label="Ajustes"
       >
         <Settings className="size-5" aria-hidden="true" />
@@ -167,7 +150,6 @@ export function SettingsSheet({
               enabled={enabled}
               onEnabledChange={handleEnabledChange}
               onPrivacy={() => showView("privacy")}
-              onSubscription={subscription ? () => showView("subscription") : undefined}
             />
           </div>
           <div
@@ -186,23 +168,6 @@ export function SettingsSheet({
               <SettingsDeleteAccountDialog />
             </SettingsGroup>
           </div>
-          {subscription ? (
-            <div
-              inert={view !== "subscription"}
-              aria-hidden={view !== "subscription"}
-              className={cn(
-                SUBVIEW_CLASS_NAME,
-                "grid content-start gap-6",
-                view === "subscription"
-                  ? "translate-x-0 opacity-100"
-                  : "pointer-events-none translate-x-full opacity-0",
-              )}
-            >
-              {view === "subscription" ? <BillingReturnFeedback /> : null}
-              <ProfileSubscriptionCard billing={subscription.billing} />
-              {subscription.referral ? <ProfileReferralCard {...subscription.referral} /> : null}
-            </div>
-          ) : null}
         </div>
       </SheetContent>
     </Sheet>

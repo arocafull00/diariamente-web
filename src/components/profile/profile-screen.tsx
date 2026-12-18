@@ -69,7 +69,6 @@ export function ProfileScreen({ refreshedAt }: ProfileScreenProps) {
               role={data.role}
               remindersEnabled={false}
               grammaticalGender={data.grammaticalGender}
-              subscription={{ billing: data.billing }}
             />
           }
         />
@@ -95,11 +94,6 @@ export function ProfileScreen({ refreshedAt }: ProfileScreenProps) {
             role={data.role}
             remindersEnabled={false}
             grammaticalGender={data.grammaticalGender}
-            subscription={
-              data.role === "psychologist"
-                ? { billing: data.billing, referral: data.referral }
-                : undefined
-            }
           />
         }
       />

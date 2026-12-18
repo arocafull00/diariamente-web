@@ -81,7 +81,7 @@ export function SettingsDeleteAccountDialog() {
             data-cuelume-tap="close"
             data-cuelume-emphasis="strong"
             size="lg"
-            className="btn-raised-danger w-full text-primary-foreground"
+            className="btn-danger w-full"
             disabled={pending}
             onClick={handleDeleteAccount}
           >

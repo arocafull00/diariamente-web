@@ -15,11 +15,11 @@ export function DictationButton({ isListening, onClick }: DictationButtonProps) 
       onClick={onClick}
       aria-pressed={isListening}
       aria-label={isListening ? "Detener dictado" : "Dictar por voz"}
-      className="btn-raised-joy relative flex size-11 shrink-0 items-center justify-center rounded-full text-mood-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring/50"
+      className="btn-primary relative flex size-11 shrink-0 items-center justify-center rounded-full"
     >
       {isListening ? (
         <span
-          className="absolute inset-0 animate-ping rounded-full bg-primary/30"
+          className="absolute inset-0 motion-safe:animate-ping rounded-full bg-primary/30"
           aria-hidden="true"
         />
       ) : null}

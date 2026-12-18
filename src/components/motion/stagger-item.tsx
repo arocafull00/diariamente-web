@@ -2,13 +2,14 @@
 
 import { motion, type Variants } from "motion/react";
 
+import { SPRING_UI } from "@/lib/motion";
+
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 16, scale: 0.98 },
+  hidden: { opacity: 0, y: 8 },
   show: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: { type: "spring", stiffness: 300, damping: 26 },
+    transition: SPRING_UI,
   },
 };
 

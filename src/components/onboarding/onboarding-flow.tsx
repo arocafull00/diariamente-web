@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { SignOutLink } from "@/components/auth/sign-out-link";
 import { OnboardingAccountStep } from "@/components/onboarding/onboarding-account-step";
 import { OnboardingSaving } from "@/components/onboarding/onboarding-saving";
@@ -61,7 +62,7 @@ export function OnboardingFlow() {
           initial={{ opacity: 0, x: 32 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -32 }}
-          transition={{ type: "spring", stiffness: 320, damping: 30 }}
+          transition={SPRING_UI}
           className="flex flex-1 flex-col items-center justify-center gap-7 py-8 *:w-full"
         >
           <WelcomeMascot

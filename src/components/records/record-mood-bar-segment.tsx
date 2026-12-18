@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type RecordMoodBarSegmentProps = {
@@ -19,7 +20,7 @@ export function RecordMoodBarSegment({
     <motion.span
       initial={{ width: 0 }}
       animate={{ width: `${percent}%` }}
-      transition={{ type: "spring", stiffness: 120, damping: 20, delay: 0.15 + index * 0.08 }}
+      transition={{ ...SPRING_UI, delay: 0.15 + index * 0.08 }}
       className={cn("h-full rounded-full", className)}
     />
   );

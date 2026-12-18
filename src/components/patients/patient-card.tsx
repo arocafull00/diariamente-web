@@ -54,7 +54,7 @@ export function PatientCard({
             <MoodBubble
               quadrant={latestQuadrant}
               tone={1}
-              className="absolute -top-10 -right-10 size-28 opacity-60 transition-transform duration-500 group-hover:scale-110"
+              className="absolute -top-10 -right-10 size-28 opacity-60 transition-[scale] duration-300 ease-out-quart group-hover:scale-110"
             />
           ) : null}
 

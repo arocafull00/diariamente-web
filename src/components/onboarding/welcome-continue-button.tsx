@@ -20,7 +20,7 @@ export function WelcomeContinueButton({
   return (
     <TapButton
       type="button"
-      className="btn-raised-joy flex h-14 w-full items-center justify-center gap-2 rounded-2xl text-base font-extrabold tracking-wide text-mood-foreground uppercase outline-none focus-visible:ring-4 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40"
+      className="btn-primary flex h-11 w-full items-center justify-center gap-2 rounded-[8px] px-[18px] text-base font-semibold disabled:pointer-events-none disabled:opacity-50"
       disabled={disabled || pending}
       onClick={onClick}
     >

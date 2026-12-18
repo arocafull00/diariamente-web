@@ -109,7 +109,7 @@ Mercado: España, en español de España.
 
 - Centros con varios profesionales que quieren estandarizar el seguimiento entre sesiones para todo su equipo.
 - Lo que le importa: que todo su equipo trabaje igual, un servicio de mayor calidad para sus pacientes y la gestión centralizada del equipo.
-- Hoy existe un panel de clínica y precio a medida, pero no es el foco de captación.
+- Hoy existe un panel de clínica, pero no es el foco de captación.
 
 ---
 
@@ -172,7 +172,6 @@ Describe solo lo que existe. Si algo no aparece aquí, no lo anuncies como dispo
 - Marcar cuándo ha tenido sesión con un paciente.
 - Notas privadas en cada registro.
 - Enviar un recordatorio al paciente para que registre.
-- Recomendar Diariamente a otro profesional: si se une, los dos reciben un mes gratis.
 
 ### Para la clínica
 
@@ -207,13 +206,9 @@ Mensajes clave de diferenciación:
 
 ## 8. Modelo de negocio y precio
 
-- **Profesional de la psicología:** 9,99 € al mes, con pacientes ilimitados.
-- **Primer mes gratis.**
-- **Pacientes:** gratis, siempre.
-- **Recomendación:** si un profesional invita a otro y este se une, los dos reciben un mes gratis.
-- **Clínicas:** propuesta a medida para todo el equipo, que se solicita mediante un formulario.
+- **Gratis para todos:** profesionales, clínicas y pacientes, con pacientes ilimitados y sin pedir tarjeta.
 
-En la landing, el botón principal siempre lleva a empezar a usar la app: el registro en la web o Google Play en Android. Las clínicas tienen su propio botón para solicitar propuesta.
+En la landing, el botón principal siempre lleva a empezar a usar la app: el registro en la web o Google Play en Android.
 
 ---
 
@@ -222,11 +217,11 @@ En la landing, el botón principal siempre lleva a empezar a usar la app: el reg
 | Objeción | Respuesta |
 |---|---|
 | «Otra app más, es un engorro.» | Ahora tus pacientes ya te escriben por WhatsApp para contarte cosas. Con Diariamente eso mismo lo registran en la app, ordenado y sin invadir tu móvil personal. No añade trabajo: lo ordena. |
-| «Sois nuevos, no os conoce nadie.» | Diariamente lleva alrededor de un año usándose en Clínica 21 días, con muy buenos resultados en sus sesiones. Y puedes probarlo gratis el primer mes. |
+| «Sois nuevos, no os conoce nadie.» | Diariamente lleva alrededor de un año usándose en Clínica 21 días, con muy buenos resultados en sus sesiones. Y es gratis, así que puedes probarlo sin compromiso. |
 | «Mis pacientes no lo van a usar.» | Para el paciente es gratis y registra en un par de minutos desde el móvil, cuando le pasa. Es mucho más fácil que acordarse de una hoja de papel. |
 | «Son datos de salud, ¿qué pasa con la privacidad?» | El paciente decide qué comparte y con quién, ve quién ha abierto sus registros y puede descargar o borrar sus datos cuando quiera. No vendemos datos. Usa solo las afirmaciones de la sección 12. |
 | «No trabajo con TCC.» | El autorregistro se usa en muchos enfoques. Diariamente no te obliga a ninguna corriente. |
-| «¿Cuánto cuesta?» | 9,99 € al mes con pacientes ilimitados, el primer mes gratis, y para tus pacientes es gratis. |
+| «¿Cuánto cuesta?» | Nada: es gratis para ti y para tus pacientes, con pacientes ilimitados. |
 
 ---
 

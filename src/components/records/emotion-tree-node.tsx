@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 
+import { PRESS_SCALE_SM } from "@/lib/motion";
 import { useLongPress } from "@/components/records/use-long-press";
 import {
   getTreeNodeMotion,
@@ -45,7 +46,7 @@ export function EmotionTreeNode({
       initial="hidden"
       animate="visible"
       exit="exit"
-      whileTap={{ scale: 0.9 }}
+      whileTap={{ scale: PRESS_SCALE_SM }}
       style={style}
       className="absolute top-1/2 left-1/2 flex items-center justify-center rounded-full p-3 text-center font-display leading-tight font-medium text-mood-foreground outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-3 focus-visible:ring-ring/50"
     >

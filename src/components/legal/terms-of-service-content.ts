@@ -1,4 +1,4 @@
-export const TERMS_OF_SERVICE_UPDATED_AT = "2026-10-27";
+export const TERMS_OF_SERVICE_UPDATED_AT = "2026-12-18";
 
 export const TERMS_OF_SERVICE_SECTIONS: {
   id: string;
@@ -68,8 +68,7 @@ export const TERMS_OF_SERVICE_SECTIONS: {
     id: "condiciones-economicas",
     title: "8. Condiciones económicas",
     paragraphs: [
-      "El uso de Diariamente es gratuito para pacientes. Los servicios para profesionales o clínicas pueden estar sujetos a un plan de pago.",
-      "Antes de contratar un servicio de pago se te facilitarán el precio, los impuestos aplicables, la periodicidad, la duración y las condiciones de renovación, cancelación y, cuando corresponda, desistimiento. La contratación de esos servicios requiere una confirmación específica; consultar estas condiciones no autoriza ningún cobro.",
+      "El uso de Diariamente es gratuito para pacientes, profesionales y clínicas. No se solicita ningún medio de pago ni se realiza ningún cobro.",
     ],
   },
   {

@@ -6,8 +6,6 @@ import { db } from "@/db";
 import { profiles, type Profile } from "@/db/schema";
 import { logger } from "@/lib/logger";
 
-import { requireBillingAccess } from "./require-billing-access";
-
 export async function getCurrentProfile(): Promise<Profile | null> {
   const { userId } = await auth();
 
@@ -62,11 +60,5 @@ export async function requireRoleProfile(role: Profile["role"]) {
 }
 
 export async function requireRole(role: Profile["role"]) {
-  const profile = await requireRoleProfile(role);
-
-  if (role === "psychologist" || role === "clinic") {
-    await requireBillingAccess(profile.id);
-  }
-
-  return profile;
+  return requireRoleProfile(role);
 }

@@ -3,6 +3,7 @@
 import { Check } from "lucide-react";
 import { motion } from "motion/react";
 
+import { PRESS_SCALE, SPRING_PRESS } from "@/lib/motion";
 import { Face } from "@/components/faces/face";
 import type { WelcomeGoal } from "@/components/onboarding/welcome-content";
 import { WELCOME_TONE_CLASSES } from "@/components/onboarding/welcome-tones";
@@ -27,8 +28,8 @@ export function WelcomeGoalOption({
         role="radio"
         data-cuelume-select=""
         aria-checked={selected}
-        whileTap={{ scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 500, damping: 22 }}
+        whileTap={{ scale: PRESS_SCALE }}
+        transition={SPRING_PRESS}
         className={cn(
           "flex w-full items-center gap-4 rounded-2xl border-2 border-b-4 px-4 py-3 text-left font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
           selected

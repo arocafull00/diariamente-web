@@ -130,7 +130,7 @@ export function ProfileEditSheet({
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger
-        className="absolute right-0 bottom-0 flex size-9 items-center justify-center rounded-full bg-mood-lp-3 text-mood-foreground shadow-md ring-4 ring-background transition-transform hover:scale-105 active:scale-95"
+        className="absolute right-0 bottom-0 flex size-9 items-center justify-center rounded-full bg-mood-lp-3 text-mood-foreground shadow-md ring-4 ring-background transition-[scale] duration-150 ease-out-quart hover:scale-105 active:scale-97"
         aria-label="Editar perfil"
       >
         <Pencil className="size-4" />

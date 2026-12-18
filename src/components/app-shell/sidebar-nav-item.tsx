@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -19,28 +18,16 @@ export function SidebarNavItem({ href, label, icon }: NavItem) {
       aria-current={active ? "page" : undefined}
       data-cuelume-tap="type"
       className={cn(
-        "relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors",
+        "group relative flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-colors",
         active
-          ? "text-primary"
+          ? "bg-mood-lp-soft text-primary"
           : "text-muted-foreground hover:bg-secondary hover:text-foreground",
       )}
     >
-      {active ? (
-        <motion.span
-          layoutId="sidebar-nav-indicator"
-          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-          className="absolute inset-0 rounded-xl bg-mood-lp-soft"
-        />
-      ) : null}
-      <motion.span
-        whileHover={{ x: 2 }}
-        whileTap={{ scale: 0.96 }}
-        transition={{ type: "spring", stiffness: 400, damping: 25 }}
-        className="relative flex items-center gap-3"
-      >
+      <span className="flex items-center gap-3 transition-[translate,scale] duration-150 ease-out-quart group-hover:translate-x-0.5 group-active:scale-97">
         <NavIcon name={icon} className="size-8" />
         {label}
-      </motion.span>
+      </span>
     </Link>
   );
 }

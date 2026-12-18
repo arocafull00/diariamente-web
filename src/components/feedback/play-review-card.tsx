@@ -12,7 +12,7 @@ export function PlayReviewCard() {
   }
 
   return (
-    <section className="space-y-4 rounded-[2rem] bg-mood-hp-soft/60 p-5 ring-1 ring-border/50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:fill-mode-both motion-safe:duration-500 motion-safe:ease-out-quart">
+    <section className="space-y-4 rounded-[2rem] bg-mood-hp-soft/60 p-5 ring-1 ring-border/50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:fill-mode-both motion-safe:duration-300 motion-safe:ease-out-quart">
       <div className="space-y-1">
         <p className="text-xs font-semibold tracking-wide text-mood-hp-strong uppercase">
           {PLAY_REVIEW_COPY.eyebrow}
@@ -23,10 +23,10 @@ export function PlayReviewCard() {
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button className="rounded-full" onClick={rate}>
+        <Button onClick={rate}>
           {PLAY_REVIEW_COPY.rate}
         </Button>
-        <Button variant="ghost" className="rounded-full" onClick={dismiss}>
+        <Button variant="ghost" onClick={dismiss}>
           {PLAY_REVIEW_COPY.dismiss}
         </Button>
       </div>

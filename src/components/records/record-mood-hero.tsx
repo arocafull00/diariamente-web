@@ -48,9 +48,9 @@ export function RecordMoodHero({
       <MoodBubble
         quadrant={quadrant}
         tone={1}
-        className="absolute -top-16 -right-16 size-56 animate-in opacity-70 duration-700 zoom-in-50 fade-in"
+        className="absolute -top-16 -right-16 size-56 opacity-70 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 motion-safe:duration-350 motion-safe:ease-out-quart"
       />
-      <div className="absolute top-10 right-10 size-20 animate-in duration-700 zoom-in-50 fade-in sm:size-24">
+      <div className="absolute top-10 right-10 size-20 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 motion-safe:duration-350 motion-safe:ease-out-quart sm:size-24">
         <Face
           faceId={getQuadrantFace(quadrant)}
           size={96}

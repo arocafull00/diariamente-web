@@ -7,10 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-quicksand);
+  --font-sans: var(--font-poppins);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-quicksand);
-  --font-display: var(--font-fraunces);
+  --font-heading: var(--font-poppins);
+  --font-display: var(--font-poppins);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -38,6 +38,9 @@
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
+  --color-action: var(--action);
+  --color-action-dark: var(--action-dark);
+  --color-action-soft: var(--action-soft);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
@@ -89,7 +92,7 @@
 }
 
 :root {
-  --background: #fff8f3;
+  --background: #ffffff;
   --foreground: #1a1a1a;
   --card: #ffffff;
   --card-foreground: #1a1a1a;
@@ -97,11 +100,11 @@
   --popover-foreground: #1a1a1a;
   --primary: #25282c;
   --primary-foreground: #ffffff;
-  --secondary: #f3f1ee;
+  --secondary: #f2f4f7;
   --secondary-foreground: #1a1a1a;
-  --muted: #f6f0ea;
+  --muted: #f5f6f8;
   --muted-foreground: #64625f;
-  --accent: #ece9e5;
+  --accent: #eaecf0;
   --accent-foreground: #1a1a1a;
   --destructive: #c7352b;
   --success: #1f6f55;
@@ -110,8 +113,8 @@
   --info-soft: #eaf0f8;
   --warning: #855000;
   --warning-soft: #fbf0d9;
-  --border: #e0ddd8;
-  --input: #d0ccc6;
+  --border: #e4e7ec;
+  --input: #d0d5dd;
   --ring: #8a8680;
   --chart-1: #25282c;
   --chart-2: #ece9e5;
@@ -119,13 +122,16 @@
   --chart-4: #dbfce7;
   --chart-5: #fec9c8;
   --radius: 0.75rem;
-  --sidebar: #fff8f3;
+  --action: #157a43;
+  --action-dark: #0f6435;
+  --action-soft: #dcf5e5;
+  --sidebar: #ffffff;
   --sidebar-foreground: #1a1a1a;
   --sidebar-primary: #25282c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f3f1ee;
+  --sidebar-accent: #f2f4f7;
   --sidebar-accent-foreground: #1a1a1a;
-  --sidebar-border: #e0e0e0;
+  --sidebar-border: #e4e7ec;
   --sidebar-ring: #8a8680;
   --brand-primary-dark: #17191c;
   --brand-primary-light: #464b51;
@@ -178,60 +184,45 @@
   );
 }
 
-@utility btn-raised {
-  background: linear-gradient(var(--brand-primary-light), var(--primary));
-  box-shadow:
-    inset 0 1px 0 #ffffff59,
-    inset 0 -2px 0 #0003,
-    0 1px 2px #0006,
-    0 8px 24px -6px color-mix(in oklab, var(--primary) 60%, transparent);
-
+@utility btn-primary {
+  background-color: var(--action);
+  border: 1px solid var(--action);
+  color: #ffffff;
+  box-shadow: 0 1px 2px #1018280d;
   transition:
-    translate 100ms ease-out,
-    box-shadow 100ms ease-out,
-    filter 150ms ease-out;
+    background-color 150ms var(--ease-out-quart),
+    border-color 150ms var(--ease-out-quart),
+    box-shadow 150ms var(--ease-out-quart);
 
-  &:active {
-    translate: 0 1px;
-    box-shadow: inset 0 2px 4px #0004;
+  &:hover {
+    background-color: var(--action-dark);
+    border-color: var(--action-dark);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 1px 2px #1018280d, 0 0 0 4px var(--action-soft);
   }
 }
 
-@utility btn-raised-joy {
-  background: linear-gradient(var(--mood-lp-2), var(--mood-lp-3));
-  box-shadow:
-    inset 0 1px 0 #ffffff59,
-    inset 0 -2px 0 #0003,
-    0 1px 2px #0006,
-    0 8px 24px -6px color-mix(in oklab, var(--mood-lp-3) 60%, transparent);
-
+@utility btn-danger {
+  background-color: #d92d20;
+  border: 1px solid #d92d20;
+  color: #ffffff;
+  box-shadow: 0 1px 2px #1018280d;
   transition:
-    translate 100ms ease-out,
-    box-shadow 100ms ease-out,
-    filter 150ms ease-out;
+    background-color 150ms var(--ease-out-quart),
+    border-color 150ms var(--ease-out-quart),
+    box-shadow 150ms var(--ease-out-quart);
 
-  &:active {
-    translate: 0 1px;
-    box-shadow: inset 0 2px 4px #0004;
+  &:hover {
+    background-color: #b42318;
+    border-color: #b42318;
   }
-}
 
-@utility btn-raised-danger {
-  background: linear-gradient(color-mix(in oklab, var(--destructive) 78%, white), var(--destructive));
-  box-shadow:
-    inset 0 1px 0 #ffffff59,
-    inset 0 -2px 0 #0003,
-    0 1px 2px #0006,
-    0 8px 24px -6px color-mix(in oklab, var(--destructive) 60%, transparent);
-
-  transition:
-    translate 100ms ease-out,
-    box-shadow 100ms ease-out,
-    filter 150ms ease-out;
-
-  &:active {
-    translate: 0 1px;
-    box-shadow: inset 0 2px 4px #0004;
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 1px 2px #1018280d, 0 0 0 4px #fee4e2;
   }
 }
 
@@ -286,16 +277,64 @@
   --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
   --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --animate-pop-in: pop-in 350ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-pop-in: pop-in 350ms var(--ease-spring) both;
   --animate-wiggle: wiggle 600ms ease-in-out both;
   --animate-shake: shake 350ms ease-in-out both;
   --animate-nudge-x: nudge-x 450ms ease-in-out both;
   --animate-mood-ghost: mood-orbit 7s linear infinite, mood-wobble 6s ease-in-out infinite;
   --animate-mood-float: mood-float 7s ease-in-out infinite;
   --animate-mood-wobble: mood-wobble 5s ease-in-out infinite;
-  --animate-face-enter: face-enter 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  --animate-face-exit: face-exit 400ms ease-in forwards;
+  --animate-face-enter: face-enter 450ms var(--ease-spring) both;
+  --animate-face-exit: face-exit 400ms var(--ease-accelerate) forwards;
   --animate-disclosure-expand: disclosure-expand 250ms var(--ease-out-quart);
+  --animate-face-wait: face-wait 2.4s var(--ease-out-quart) infinite;
+  --animate-face-wait-shadow: face-wait-shadow 2.4s var(--ease-out-quart) infinite;
+
+  @keyframes face-wait {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: 0deg;
+      scale: 1 1;
+    }
+    14%,
+    28% {
+      rotate: -12deg;
+    }
+    42%,
+    56% {
+      rotate: 10deg;
+    }
+    68% {
+      translate: 0 0;
+      rotate: 0deg;
+      scale: 1.08 0.9;
+    }
+    80% {
+      translate: 0 -30%;
+      scale: 0.95 1.06;
+      animation-timing-function: var(--ease-accelerate);
+    }
+    90% {
+      translate: 0 0;
+      scale: 1.06 0.93;
+    }
+  }
+
+  @keyframes face-wait-shadow {
+    0%,
+    68%,
+    90%,
+    100% {
+      scale: 1;
+      opacity: 1;
+    }
+    80% {
+      scale: 0.55;
+      opacity: 0.5;
+      animation-timing-function: var(--ease-accelerate);
+    }
+  }
 
   @keyframes disclosure-expand {
     from {

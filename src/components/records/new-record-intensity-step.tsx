@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import type { CSSProperties } from "react";
 
+import { SPRING_EXPRESSIVE } from "@/lib/motion";
 import { NewRecordNextButton } from "@/components/records/new-record-next-button";
 import { NewRecordStepTitle } from "@/components/records/new-record-step-title";
 import { Slider } from "@/components/ui/slider";
@@ -65,7 +66,7 @@ export function NewRecordIntensityStep({
       <div className="flex flex-1 items-center justify-center py-6">
         <motion.div
           animate={{ scale: 0.55 + intensity * 0.045 }}
-          transition={{ type: "spring", stiffness: 200, damping: 16 }}
+          transition={SPRING_EXPRESSIVE}
           className={cn(
             "relative flex size-64 items-center justify-center rounded-full transition-colors duration-300",
             styles.tones[getTone(intensity)],

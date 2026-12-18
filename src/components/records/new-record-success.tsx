@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect } from "react";
 
+import { SPRING_EXPRESSIVE } from "@/lib/motion";
 import { Face } from "@/components/faces/face";
 import { MoodSummaryCard } from "@/components/records/mood-summary-card";
 import { Button } from "@/components/ui/button";
@@ -55,9 +56,7 @@ export function NewRecordSuccess({
             initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
             animate={{ x: bubble.x, y: bubble.y, scale: 1, opacity: [0, 1, 0.8] }}
             transition={{
-              type: "spring",
-              stiffness: 120,
-              damping: 12,
+              ...SPRING_EXPRESSIVE,
               delay: bubble.delay,
               opacity: { type: "tween", duration: 0.6, delay: bubble.delay },
             }}
@@ -72,7 +71,7 @@ export function NewRecordSuccess({
         <motion.div
           initial={{ scale: 0.6, opacity: 0, rotate: -6 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 200, damping: 14 }}
+          transition={SPRING_EXPRESSIVE}
         >
           <MoodSummaryCard
             prefix="Me siento"

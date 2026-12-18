@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 
+import { SPRING_EXPRESSIVE, SPRING_UI } from "@/lib/motion";
 import { Face } from "@/components/faces/face";
 import type { FaceId } from "@/lib/faces";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,7 @@ export function WelcomeMascot({
         key={faceId}
         initial={{ scale: 0.6, rotate: -8, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 260, damping: 14 }}
+        transition={SPRING_EXPRESSIVE}
         className="shrink-0"
       >
         <Face
@@ -49,7 +50,7 @@ export function WelcomeMascot({
       <motion.div
         initial={{ opacity: 0, y: 10, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: "spring", stiffness: 300, damping: 24, delay: 0.12 }}
+        transition={{ ...SPRING_UI, delay: 0.12 }}
         className={cn(
           "relative min-w-0 rounded-3xl border-2 border-border bg-card px-5 py-4 shadow-xs",
           hero ? "w-full" : "mb-3",

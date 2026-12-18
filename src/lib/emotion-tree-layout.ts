@@ -1,3 +1,4 @@
+import { SPRING_EXPRESSIVE } from "@/lib/motion";
 import type { GrammaticalGender, MoodQuadrant } from "@/db/schema";
 import { getTreeEmotionQuadrant, type EmotionTreeRoot } from "@/lib/emotion-tree";
 import { getEmotionLabel, type MoodTone } from "@/lib/emotions";
@@ -51,7 +52,7 @@ export function getTreeNodeMotion(node: EmotionTreeLayoutNode) {
         y: node.y,
         scale: 1,
         opacity: 1,
-        transition: { type: "spring", stiffness: 170, damping: 15, delay: node.delay },
+        transition: { ...SPRING_EXPRESSIVE, delay: node.delay },
       },
       exit: (positions: EmotionTreePositions) => ({
         x: positions[node.cluster]?.x ?? node.origin.x,

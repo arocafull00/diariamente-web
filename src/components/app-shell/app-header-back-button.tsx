@@ -19,7 +19,7 @@ export function AppHeaderBackButton() {
       onClick={() => router.back()}
     >
       <ArrowLeft
-        className="size-5 transition-[translate] duration-200 ease-spring group-hover:-translate-x-0.5 group-active:-translate-x-1"
+        className="size-5 transition-[translate] duration-200 ease-out-quart group-hover:-translate-x-0.5 group-active:-translate-x-1"
         aria-hidden="true"
       />
     </Button>

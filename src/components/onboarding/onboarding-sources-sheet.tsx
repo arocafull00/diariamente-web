@@ -19,7 +19,7 @@ type OnboardingSourcesSheetProps = {
 export function OnboardingSourcesSheet({ findings }: OnboardingSourcesSheetProps) {
   return (
     <Sheet>
-      <SheetTrigger className="mx-auto inline-flex items-center gap-2 rounded-full bg-mood-lu-soft px-4 py-2 text-sm font-bold text-mood-lu-strong outline-none transition-transform focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95">
+      <SheetTrigger className="mx-auto inline-flex items-center gap-2 rounded-full bg-mood-lu-soft px-4 py-2 text-sm font-bold text-mood-lu-strong outline-none transition-transform focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-97">
         <Illustration name="registros" className="size-6" />
         Ver las fuentes
       </SheetTrigger>

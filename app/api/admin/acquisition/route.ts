@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isAdminApiRequest } from "@/server/auth/require-admin-api";
 import { getSignupSummary, getUsersSignupAttribution } from "@/server/queries/signup-acquisition";
-import { adminBillingIdsSchema } from "@/validation/schemas";
+import { adminProfileIdsSchema } from "@/validation/schemas";
 
 export async function GET(request: Request) {
   const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   const ids = params.get("ids");
   try {
     if (ids !== null) {
-      const parsed = adminBillingIdsSchema.safeParse(ids.split(","));
+      const parsed = adminProfileIdsSchema.safeParse(ids.split(","));
       if (!parsed.success) return Response.json({ error: "Invalid ids" }, { status: 400, headers });
       return Response.json({ users: await getUsersSignupAttribution(parsed.data) }, { headers });
     }

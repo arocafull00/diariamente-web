@@ -14,7 +14,7 @@ export function NewRecordHeaderButton() {
       <Plus
         data-icon="inline-start"
         aria-hidden="true"
-        className="transition-[rotate] duration-300 ease-spring group-hover:rotate-90"
+        className="transition-[rotate] duration-300 ease-out-quart group-hover:rotate-90"
       />
       Nuevo registro
     </Link>

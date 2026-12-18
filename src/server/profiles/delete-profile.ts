@@ -4,7 +4,6 @@ import { eq, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import { auditEvents, profiles } from "@/db/schema";
-import { cancelSubscriptionNow } from "@/server/billing/cancel-subscription";
 
 async function ignoreMissingIdentity(operation: Promise<unknown>) {
   try {
@@ -19,7 +18,6 @@ export async function deleteProfileAndIdentity(
   { revokeSessions = false } = {},
 ) {
   const client = await clerkClient();
-  await cancelSubscriptionNow(userId);
   if (revokeSessions) {
     const { data: sessions } = await client.sessions.getSessionList({ userId, status: "active" });
     await Promise.all(sessions.map((session) => client.sessions.revokeSession(session.id)));
@@ -48,9 +46,6 @@ export async function deleteProfileAndIdentity(
           where patient_id = ${userId} or psychologist_id = ${userId}
         union all
         select id::text from clinics where owner_id = ${userId}
-        union all
-        select id::text from referrals
-          where referred_id = ${userId} or referrer_id = ${userId}
       )
     `),
     db.delete(profiles).where(eq(profiles.id, userId)),

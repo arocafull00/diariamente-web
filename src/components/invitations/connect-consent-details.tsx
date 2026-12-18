@@ -38,7 +38,7 @@ export function ConnectConsentDetails({
           description={description}
           trailing={
             <ChevronDown
-              className="size-5 shrink-0 text-muted-foreground/60 transition-transform duration-200 ease-spring group-open/details:rotate-180"
+              className="size-5 shrink-0 text-muted-foreground/60 transition-transform duration-200 ease-out-quart group-open/details:rotate-180"
               aria-hidden="true"
             />
           }

@@ -4,6 +4,7 @@ import { LoaderCircle } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { RecordAccessNotice } from "@/components/records/record-access-notice";
 import { RecordBodyEditor } from "@/components/records/record-body-editor";
 import { RecordBodySection } from "@/components/records/record-body-section";
@@ -168,7 +169,7 @@ export function RecordDetail({
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 28 }}
+            transition={SPRING_UI}
             className="sticky bottom-24 lg:bottom-6"
           >
             <Button

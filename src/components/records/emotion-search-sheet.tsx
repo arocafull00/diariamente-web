@@ -62,7 +62,7 @@ export function EmotionSearchSheet({
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger
         aria-label="Buscar emoción"
-        className="flex size-11 items-center justify-center rounded-full bg-card/90 shadow-md backdrop-blur outline-none transition-transform active:scale-90 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex size-11 items-center justify-center rounded-full bg-card/90 shadow-md backdrop-blur outline-none transition-transform active:scale-92 focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <Search className="size-5" aria-hidden="true" />
       </SheetTrigger>

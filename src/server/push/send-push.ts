@@ -9,8 +9,7 @@ type PushTopic =
   | "patient_linked"
   | "patient_record"
   | "reminder"
-  | "account_inactivity"
-  | "trial_ending";
+  | "account_inactivity";
 
 type PushPayload = {
   topic: PushTopic;

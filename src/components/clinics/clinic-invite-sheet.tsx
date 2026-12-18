@@ -52,7 +52,7 @@ export function ClinicInviteSheet({
         </SheetTrigger>
       ) : (
         <SheetTrigger
-          className="inline-flex size-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent active:scale-95"
+          className="inline-flex size-10 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent active:scale-97"
           aria-label="Invitar psicólogo/a"
         >
           <UserPlus className="size-5" aria-hidden="true" />

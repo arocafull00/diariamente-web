@@ -58,7 +58,7 @@ export function PatientActionsMenu({
         <DropdownMenuTrigger
           ref={triggerRef}
           aria-label="Más opciones del paciente"
-          className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-95"
+          className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-97"
         >
           <EllipsisVertical className="size-5" aria-hidden="true" />
         </DropdownMenuTrigger>

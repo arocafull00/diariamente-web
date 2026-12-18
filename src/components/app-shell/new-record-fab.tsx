@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Plus } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { PRESS_SCALE, SPRING_UI } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const MotionLink = motion.create(Link);
@@ -25,21 +26,13 @@ export function NewRecordFab() {
         <MotionLink
           href="/nuevo-registro"
           data-cuelume-tap=""
-          initial={{ opacity: 0, scale: 0.6, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.92 }}
-          transition={{ type: "spring", stiffness: 420, damping: 24, delay: 0.1 }}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          whileTap={{ scale: PRESS_SCALE }}
+          transition={SPRING_UI}
           className={cn(buttonVariants({ size: "lg" }), "pointer-events-auto")}
         >
-          <motion.span
-            initial={{ rotate: -90 }}
-            animate={{ rotate: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.2 }}
-            className="flex"
-          >
-            <Plus className="size-5 shrink-0" strokeWidth={2.5} />
-          </motion.span>
+          <Plus className="size-5 shrink-0" strokeWidth={2.5} />
           <span>Nuevo registro</span>
         </MotionLink>
       </div>

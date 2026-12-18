@@ -29,7 +29,7 @@ export function RecordTimeInput({
       >
         {label}
       </Label>
-      <div className="relative flex h-12 items-center gap-2 rounded-2xl bg-secondary px-3.5 transition-[background-color,box-shadow,scale] duration-200 ease-spring focus-within:ring-3 focus-within:ring-ring/50 hover:bg-secondary/70 active:scale-[0.98] has-disabled:opacity-50">
+      <div className="relative flex h-12 items-center gap-2 rounded-2xl bg-secondary px-3.5 transition-[background-color,box-shadow,scale] duration-200 ease-out-quart focus-within:ring-3 focus-within:ring-ring/50 hover:bg-secondary/70 active:scale-97 has-disabled:opacity-50">
         <input
           id={id}
           type="time"

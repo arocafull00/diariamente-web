@@ -6,6 +6,7 @@ import { Face } from "@/components/faces/face";
 import type { MoodQuadrant } from "@/db/schema";
 import { MOOD_STYLES } from "@/lib/emotions";
 import type { FaceId } from "@/lib/faces";
+import { PRESS_SCALE_SM, SPRING_EXPRESSIVE, SPRING_PRESS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type QuadrantBlobProps = {
@@ -26,7 +27,7 @@ export function QuadrantBlob({
   const styles = MOOD_STYLES[quadrant];
   const direction = index % 2 ? "reverse" : "normal";
   const ghostClassName = cn(
-    "pointer-events-none absolute inset-0 animate-mood-ghost rounded-full mix-blend-multiply",
+    "pointer-events-none absolute inset-0 rounded-full mix-blend-multiply motion-safe:animate-mood-ghost",
     styles.ghost,
   );
 
@@ -35,10 +36,10 @@ export function QuadrantBlob({
       className="relative"
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ type: "spring", stiffness: 220, damping: 18, delay: index * 0.07 }}
+      transition={{ ...SPRING_EXPRESSIVE, delay: index * 0.07 }}
     >
       <div
-        className="relative animate-mood-float"
+        className="relative motion-safe:animate-mood-float"
         style={{ animationDuration: `${6.5 + index * 0.8}s`, animationDelay: `${-index * 1.7}s` }}
       >
         <span
@@ -65,10 +66,11 @@ export function QuadrantBlob({
           data-cuelume-theme="bubble"
           onClick={onSelect}
           whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.92 }}
+          whileTap={{ scale: PRESS_SCALE_SM }}
+          transition={SPRING_PRESS}
           style={{ animationDuration: `${4 + index * 0.5}s`, animationDelay: `${-index * 1.1}s` }}
           className={cn(
-            "relative flex aspect-square w-full animate-mood-wobble flex-col items-center justify-center gap-1.5 overflow-hidden rounded-full p-4 text-center text-mood-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring/50",
+            "relative flex aspect-square w-full flex-col items-center justify-center gap-1.5 overflow-hidden rounded-full p-4 text-center text-mood-foreground outline-none focus-visible:ring-4 focus-visible:ring-ring/50 motion-safe:animate-mood-wobble",
             styles.tones[3],
           )}
         >

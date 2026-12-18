@@ -45,7 +45,7 @@ export function PatientSessionEmotionItem({
           {label}
         </span>
         <ChevronRight
-          className="size-4 shrink-0 text-muted-foreground/60 transition-[translate,color] duration-200 ease-spring group-hover/emotion:translate-x-0.5 group-hover/emotion:text-muted-foreground"
+          className="size-4 shrink-0 text-muted-foreground/60 transition-[translate,color] duration-200 ease-out-quart group-hover/emotion:translate-x-0.5 group-hover/emotion:text-muted-foreground"
           aria-hidden="true"
         />
       </SheetClose>

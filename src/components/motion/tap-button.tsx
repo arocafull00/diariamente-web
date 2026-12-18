@@ -2,11 +2,13 @@
 
 import { motion, type HTMLMotionProps } from "motion/react";
 
+import { PRESS_SCALE, SPRING_PRESS } from "@/lib/motion";
+
 export function TapButton(props: HTMLMotionProps<"button">) {
   return (
     <motion.button
-      whileTap={{ scale: 0.94 }}
-      transition={{ type: "spring", stiffness: 500, damping: 22 }}
+      whileTap={{ scale: PRESS_SCALE }}
+      transition={SPRING_PRESS}
       {...props}
     />
   );

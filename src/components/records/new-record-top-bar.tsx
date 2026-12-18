@@ -3,6 +3,7 @@
 import { ArrowLeft, X } from "lucide-react";
 import { motion } from "motion/react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type NewRecordTopBarProps = {
@@ -53,7 +54,7 @@ export function NewRecordTopBar({
               index <= phase ? "bg-foreground" : "bg-foreground/15",
             )}
             animate={{ width: index === phase ? 24 : 6 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            transition={SPRING_UI}
           />
         ))}
       </div>

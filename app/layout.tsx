@@ -1,7 +1,6 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata, Viewport } from "next";
-import { Fraunces } from "next/font/google";
-import localFont from "next/font/local";
+import { Poppins } from "next/font/google";
 import { AcquisitionAnalytics } from "@/components/analytics/acquisition-analytics";
 import { SignupAcquisition } from "@/components/analytics/signup-acquisition";
 
@@ -13,40 +12,10 @@ import { Toaster } from "@/components/ui/sonner";
 
 import "./globals.css";
 
-const quicksand = localFont({
-  variable: "--font-quicksand",
-  src: [
-    {
-      path: "../public/fonts/Quicksand-Light.ttf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Quicksand-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Quicksand-Medium.ttf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Quicksand-SemiBold.ttf",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Quicksand-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
@@ -66,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fff8f3",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -80,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${quicksand.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body

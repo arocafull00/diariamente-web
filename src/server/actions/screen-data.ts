@@ -14,8 +14,6 @@ import { shouldShowFeedbackPrompt, shouldShowReviewPrompt } from "@/lib/feedback
 import { logger } from "@/lib/logger";
 import { requireProfile, requireRole } from "@/server/auth/get-current-profile";
 import { requireClinic } from "@/server/auth/require-clinic";
-import { getBillingSummary } from "@/server/billing/get-billing-summary";
-import { ensureReferralCode } from "@/server/referrals/ensure-referral-code";
 import {
   getClinicByOwner,
   getClinicInviteLink,
@@ -26,7 +24,6 @@ import {
   getPatientRecordsSince,
   getPsychologistClinic,
   getPsychologistPatients,
-  getReferralStats,
   getRecentPatientRecords,
   getReminderSettings,
 } from "@/server/queries";
@@ -135,10 +132,7 @@ export async function getProfileScreenData() {
   }
 
   if (profile.role === "clinic") {
-    const [clinic, billing] = await Promise.all([
-      getClinicByOwner(profile.id),
-      getBillingSummary(profile.id),
-    ]);
+    const clinic = await getClinicByOwner(profile.id);
     const psychologists = clinic
       ? await getClinicPsychologistStats(clinic.id)
       : [];
@@ -148,16 +142,12 @@ export async function getProfileScreenData() {
       role: profile.role,
       clinicName: clinic?.name ?? "",
       psychologistCount: psychologists.length,
-      billing,
     };
   }
 
-  const [patients, clinic, billing, referralCode, referralStats] = await Promise.all([
+  const [patients, clinic] = await Promise.all([
     getPsychologistPatients(profile.id),
     getPsychologistClinic(profile.id),
-    getBillingSummary(profile.id),
-    ensureReferralCode(profile),
-    getReferralStats(profile.id),
   ]);
 
   return {
@@ -165,8 +155,6 @@ export async function getProfileScreenData() {
     role: profile.role!,
     patientCount: patients.length,
     clinic,
-    billing,
-    referral: { code: referralCode, ...referralStats },
   };
 }
 

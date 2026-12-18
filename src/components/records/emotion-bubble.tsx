@@ -3,6 +3,7 @@
 import { motion, useTransform } from "motion/react";
 import { memo, useLayoutEffect, useRef } from "react";
 
+import { PRESS_SCALE_SM, SPRING_EXPRESSIVE } from "@/lib/motion";
 import type { FieldMotion } from "@/components/records/use-pannable-field";
 import { useLongPress } from "@/components/records/use-long-press";
 import type { SelectionPush } from "@/components/records/use-selection-push";
@@ -120,7 +121,7 @@ export const EmotionBubble = memo(function EmotionBubble({
         transition={
           selected
             ? { scale: { duration: 2.4, repeat: Infinity, ease: "easeInOut" } }
-            : { type: "spring", stiffness: 240, damping: 18, delay }
+            : { ...SPRING_EXPRESSIVE, delay }
         }
         className={cn(
           "transition-[filter] duration-300",
@@ -146,7 +147,7 @@ export const EmotionBubble = memo(function EmotionBubble({
             rotate: selected ? shape.rotate : 0,
             scale: selected ? shape.scale : 1,
           }}
-          whileTap={{ scale: selected ? shape.scale * 0.92 : 0.88 }}
+          whileTap={{ scale: (selected ? shape.scale : 1) * PRESS_SCALE_SM }}
           transition={{
             type: "spring",
             stiffness: shape.stiffness,

@@ -59,7 +59,7 @@ export function FeedbackPromptCard() {
   }
 
   return (
-    <section className="relative space-y-4 rounded-[2rem] bg-mood-hp-soft/60 p-5 ring-1 ring-border/50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:fill-mode-both motion-safe:duration-500 motion-safe:ease-out-quart">
+    <section className="relative space-y-4 rounded-[2rem] bg-mood-hp-soft/60 p-5 ring-1 ring-border/50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:fill-mode-both motion-safe:duration-300 motion-safe:ease-out-quart">
       {step === "question" ? (
         <button
           type="button"
@@ -107,12 +107,11 @@ export function FeedbackPromptCard() {
         </div>
       ) : (
         <div className="flex flex-wrap gap-2">
-          <Button className="rounded-full" onClick={() => setSheetOpen(true)}>
+          <Button onClick={() => setSheetOpen(true)}>
             {FEEDBACK_COPY.promptMore}
           </Button>
           <Button
             variant="ghost"
-            className="rounded-full"
             onClick={() => setStep("hidden")}
           >
             Cerrar

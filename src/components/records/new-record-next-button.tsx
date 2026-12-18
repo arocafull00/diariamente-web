@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 
+import { PRESS_SCALE_SM, SPRING_PRESS } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type NewRecordNextButtonProps = {
@@ -25,9 +26,10 @@ export function NewRecordNextButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      whileTap={{ scale: 0.88 }}
+      whileTap={{ scale: PRESS_SCALE_SM }}
+      transition={SPRING_PRESS}
       className={cn(
-        "flex size-14 shrink-0 items-center justify-center rounded-full btn-raised-joy text-mood-foreground outline-none transition-[opacity,filter] hover:brightness-105 focus-visible:ring-4 focus-visible:ring-ring/50 disabled:opacity-30",
+        "flex size-14 shrink-0 items-center justify-center rounded-full btn-primary disabled:opacity-30",
         className,
       )}
     >

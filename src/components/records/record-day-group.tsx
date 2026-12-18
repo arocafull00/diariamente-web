@@ -18,7 +18,7 @@ export function RecordDayGroup({
 }: RecordDayGroupProps) {
   return (
     <section className="space-y-3">
-      <h2 className="px-1 font-display text-lg font-medium first-letter:uppercase">
+      <h2 className="px-1 text-lg font-bold first-letter:uppercase">
         {heading}
       </h2>
       <StaggerList className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">

@@ -27,7 +27,7 @@ export function EmotionSearchResult({
       >
         <MoodBubble
           quadrant={quadrant}
-          className="size-9 transition-[scale] duration-200 ease-spring group-hover:scale-110 group-active:scale-95"
+          className="size-9 transition-[scale] duration-200 ease-out-quart group-hover:scale-110 group-active:scale-97"
         />
         <span className="min-w-0">
           <span className="block font-semibold">{name}</span>

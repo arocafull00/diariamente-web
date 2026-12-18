@@ -63,7 +63,7 @@ export function PatientRecordEmotionFilter({
         className={getRecordFilterTriggerClassName(selected.length > 0)}
       >
         Emociones
-        {selected.length > 0 ? <Badge>{selected.length}</Badge> : null}
+        {selected.length > 0 ? <Badge className="motion-safe:animate-pop-in">{selected.length}</Badge> : null}
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 gap-3 rounded-3xl p-3">
         <p className="px-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">

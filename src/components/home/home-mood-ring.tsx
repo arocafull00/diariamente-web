@@ -41,7 +41,7 @@ export function HomeMoodRing({ todayRecords }: HomeMoodRingProps) {
           RING_MASK,
           isEmpty
             ? "animate-[spin_24s_linear_infinite] bg-mood-spectrum opacity-35 motion-reduce:animate-none"
-            : "animate-in duration-700 fade-in",
+            : "animate-in duration-300 ease-out-quart fade-in",
         )}
         style={
           isEmpty

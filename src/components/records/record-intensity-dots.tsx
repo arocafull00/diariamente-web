@@ -30,7 +30,7 @@ export function RecordIntensityDots({
         <span
           key={level}
           className={cn(
-            "w-2.5 origin-bottom rounded-full transition-[background-color,scale] duration-300 ease-spring motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-50 motion-safe:fill-mode-both",
+            "w-2.5 origin-bottom rounded-full transition-[background-color,scale] duration-300 ease-out-quart motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-50 motion-safe:fill-mode-both",
             level <= intensity ? styles.tones[3] : "bg-foreground/10",
           )}
           style={{

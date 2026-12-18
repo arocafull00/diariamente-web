@@ -52,7 +52,7 @@ export function HomeWeekDay({
           href="/nuevo-registro"
           data-cuelume-tap=""
           aria-label="Registrar hoy"
-          className="flex size-9 items-center justify-center rounded-full border-2 border-dashed border-foreground/40 text-foreground outline-none transition-[scale,border-color,background-color] duration-200 ease-spring hover:scale-110 hover:border-foreground hover:bg-foreground/5 active:scale-90 focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="flex size-9 items-center justify-center rounded-full border-2 border-dashed border-foreground/40 text-foreground outline-none transition-[scale,border-color,background-color] duration-200 ease-spring hover:scale-110 hover:border-foreground hover:bg-foreground/5 active:scale-92 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <Plus className="size-4" aria-hidden="true" />
         </Link>

@@ -7,6 +7,8 @@ import { redirect } from "next/navigation";
 import logo from "../../../public/logo.png";
 
 import { FaceCluster } from "@/components/faces/face-cluster";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Diariamente: diario emocional para tu terapia",
@@ -47,13 +49,13 @@ export default async function WelcomePage() {
       <div className="flex w-full max-w-sm flex-col gap-3 pt-8 lg:mb-auto">
         <Link
           href="/onboarding"
-          className="btn-raised-joy flex h-14 w-full items-center justify-center rounded-2xl text-base font-extrabold tracking-wide text-mood-foreground uppercase outline-none focus-visible:ring-4 focus-visible:ring-ring/50"
+          className={cn(buttonVariants({ size: "lg" }), "w-full")}
         >
           Empieza ahora
         </Link>
         <Link
           href="/login"
-          className="flex h-14 w-full items-center justify-center rounded-2xl border-2 border-b-4 border-border bg-card text-base font-extrabold tracking-wide text-primary uppercase outline-none transition-colors hover:bg-muted focus-visible:ring-4 focus-visible:ring-ring/50 active:translate-y-px active:border-b-2"
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}
         >
           Ya tengo una cuenta
         </Link>

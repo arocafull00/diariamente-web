@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -36,36 +35,21 @@ function BottomNav({ items }: { items: NavItem[] }) {
               aria-current={active ? "page" : undefined}
               data-cuelume-tap="type"
               className={cn(
-                "flex min-w-0 flex-1 flex-col items-center gap-1 px-2 py-2 text-xs font-medium transition-colors",
+                "group flex min-w-0 flex-1 flex-col items-center gap-1 px-2 py-2 text-xs font-medium transition-colors",
                 active ? "text-primary" : "text-muted-foreground",
               )}
             >
-              <motion.span
-                whileTap={{ scale: 0.85 }}
-                transition={{ type: "spring", stiffness: 500, damping: 25 }}
-                className="relative flex h-8 w-14 items-center justify-center"
-              >
-                {active ? (
-                  <motion.span
-                    layoutId="bottom-nav-indicator"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-mood-lp-soft"
-                  />
-                ) : null}
-                <motion.span
-                  animate={{ scale: active ? 1.1 : 1, y: active ? -1 : 0 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                  className="relative"
-                >
-                  <NavIcon name={item.icon} className="size-7" />
-                </motion.span>
-              </motion.span>
-              <motion.span
-                animate={{ y: active ? -1 : 0, scale: active ? 1.04 : 1 }}
-                transition={{ type: "spring", stiffness: 400, damping: 20 }}
-              >
-                {item.label}
-              </motion.span>
+              <span className="relative flex h-8 w-14 items-center justify-center transition-[scale] duration-150 ease-out-quart group-active:scale-92">
+                <span
+                  className={cn(
+                    "absolute inset-0 rounded-full bg-mood-lp-soft transition-[opacity,scale] duration-200 ease-out-quart",
+                    active ? "opacity-100" : "scale-75 opacity-0",
+                  )}
+                  aria-hidden="true"
+                />
+                <NavIcon name={item.icon} className="relative size-7" />
+              </span>
+              <span>{item.label}</span>
             </Link>
           );
         })}

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { EmotionTreeCluster } from "@/components/records/emotion-tree-cluster";
 import { EmotionTreeNode } from "@/components/records/emotion-tree-node";
 import { useElementSize } from "@/components/records/use-element-size";
@@ -90,7 +91,7 @@ export function EmotionTreePicker({
             x: -bounds.centerX * stageScale,
             y: -bounds.centerY * stageScale,
           }}
-          transition={{ type: "spring", stiffness: 170, damping: 22 }}
+          transition={SPRING_UI}
           className="absolute top-1/2 left-1/2"
           style={{
             width: STAGE_SIZE,

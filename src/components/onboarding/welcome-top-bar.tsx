@@ -3,6 +3,7 @@
 import { ArrowLeft, X } from "lucide-react";
 import { motion } from "motion/react";
 
+import { SPRING_UI } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 
 type WelcomeTopBarProps = {
@@ -49,7 +50,7 @@ export function WelcomeTopBar({
           className="relative h-full rounded-full bg-mood-lp-3"
           initial={false}
           animate={{ width: `${progress * 100}%` }}
-          transition={{ type: "spring", stiffness: 160, damping: 22 }}
+          transition={SPRING_UI}
         >
           <span className="absolute inset-x-2 top-1 h-1 rounded-full bg-card/45" />
         </motion.div>

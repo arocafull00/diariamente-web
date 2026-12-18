@@ -100,7 +100,7 @@ export function ClinicInviteLinkSection({
           </div>
           <div className="flex gap-2">
             <Button
-              className="btn-raised-joy flex-1 text-mood-foreground"
+              className="flex-1"
               disabled={pending}
               onClick={handleCopy}
             >
@@ -129,7 +129,7 @@ export function ClinicInviteLinkSection({
         className={
           inviteUrl
             ? "mx-auto text-muted-foreground"
-            : "btn-raised-joy w-full text-mood-foreground"
+            : "w-full"
         }
         disabled={pending}
         onClick={handleGenerate}
