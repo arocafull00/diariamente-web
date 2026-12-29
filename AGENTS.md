@@ -257,7 +257,7 @@ Los colores viven en `app/globals.css` como variables CSS en `:root` y se expone
 | Fondo app        | `bg-background`                                      |
 | Texto            | `text-foreground`, `text-muted-foreground`           |
 | Paneles / cards  | `bg-card`, `text-card-foreground`                    |
-| Acciones         | `bg-primary`, `text-primary-foreground`              |
+| Acciones         | `btn-primary`, `bg-action`                           |
 | Secundario       | `bg-secondary`, `text-secondary-foreground`          |
 | Bordes           | `border-border`                                      |
 | Focus            | `ring-ring`                                          |

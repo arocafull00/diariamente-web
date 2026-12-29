@@ -22,7 +22,7 @@ pnpm db:push
 pnpm db:migrate:prod  # apply migrations to PROD_DATABASE_URL (from .env.prod = production DB)
 ```
 
-The Husky pre-commit hook runs `pnpm typecheck` and `pnpm lint`; both must pass to commit.
+The Husky pre-push hook runs `pnpm typecheck` and `pnpm lint`; both must pass to push.
 
 ## Databases
 
