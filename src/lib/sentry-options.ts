@@ -1,6 +1,7 @@
 import type { ErrorEvent, Log } from "@sentry/nextjs";
 
 const QUERY_PARAMS_PATTERN = /\nparams:[\s\S]*$/;
+const IOS_BROWSER_SCRIPT_PATTERN = /__firefox__/;
 
 export function redactSensitiveText(text: string) {
   return text.replace(QUERY_PARAMS_PATTERN, "\nparams: [redacted]");
@@ -46,6 +47,7 @@ export const sentryOptions = {
     genAI: { inputs: false, outputs: false },
     mcp: { inputs: false, outputs: false },
   },
+  ignoreErrors: [IOS_BROWSER_SCRIPT_PATTERN],
   beforeSend: scrubEvent,
   beforeSendLog: scrubLog,
 };
